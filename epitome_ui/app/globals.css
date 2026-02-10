@@ -1,0 +1,591 @@
+@import "tailwindcss";
+
+:root {
+  /* Neubrutalism Color Palette */
+  --neu-yellow: #FFE135;
+  --neu-cyan: #00D4FF;
+  --neu-magenta: #FF3B94;
+  --neu-lime: #BFFF00;
+  --neu-coral: #FF6B6B;
+  --neu-purple: #A855F7;
+  --neu-blue: #3B82F6;
+  --neu-orange: #FF8C42;
+  --neu-mint: #98FF98;
+  --neu-off-white: #FFFEF5;
+  --neu-cream: #FFF8E7;
+  --neu-black: #1a1a1a;
+  --neu-white: #FFFFFF;
+
+  /* Shadows */
+  --shadow-sm: 3px 3px 0 var(--neu-black);
+  --shadow-md: 5px 5px 0 var(--neu-black);
+  --shadow-lg: 8px 8px 0 var(--neu-black);
+  --shadow-xl: 12px 12px 0 var(--neu-black);
+  --shadow-hover: 7px 7px 0 var(--neu-black);
+
+  /* Border */
+  --border: 3px solid var(--neu-black);
+  --border-thick: 4px solid var(--neu-black);
+
+  /* Background */
+  --background: var(--neu-off-white);
+  --foreground: var(--neu-black);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Smooth page transitions */
+.page-container {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.5s ease-out forwards;
+}
+
+/* Staggered animation delays */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+.stagger-6 {
+  animation-delay: 0.6s;
+}
+
+/* Neubrutalism Utility Classes */
+.neu-border {
+  border: var(--border);
+}
+
+.neu-border-thick {
+  border: var(--border-thick);
+}
+
+.neu-shadow {
+  box-shadow: var(--shadow-md);
+}
+
+.neu-shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.neu-shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.neu-shadow-xl {
+  box-shadow: var(--shadow-xl);
+}
+
+.neu-hover {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.neu-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.neu-button {
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.neu-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+}
+
+.neu-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* Card styles */
+.neu-card {
+  border: var(--border);
+  box-shadow: var(--shadow-md);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: var(--neu-white);
+}
+
+.neu-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Form Inputs */
+.neu-input {
+  border: var(--border);
+  background: var(--neu-white);
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.neu-input:focus {
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transform: translate(-2px, -2px);
+}
+
+.neu-input::placeholder {
+  color: #888;
+}
+
+.neu-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Checkbox styles */
+.neu-checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: var(--border);
+  background: var(--neu-white);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.neu-checkbox:checked {
+  background: var(--neu-lime);
+}
+
+.neu-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* Section styles */
+.section {
+  padding: 80px 0;
+}
+
+/* Hero section */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 32px;
+}
+
+/* Category badges */
+.category-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px solid var(--neu-black);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Form container */
+.form-container {
+  background: var(--neu-white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-lg);
+  padding: 40px;
+}
+
+/* Team member card */
+.team-member-card {
+  border: var(--border);
+  padding: 24px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.team-member-card.is-leader {
+  border-color: var(--neu-yellow);
+  border-width: 4px;
+  background: linear-gradient(135deg, rgba(255, 225, 53, 0.1) 0%, transparent 50%);
+}
+
+/* Success message */
+.success-message {
+  background: var(--neu-lime);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-lg);
+  padding: 40px;
+  text-align: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Back button */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--neu-black);
+  transition: all 0.15s ease;
+}
+
+.back-button:hover {
+  transform: translateX(-4px);
+}
+
+/* Custom scrollbar - Neubrutalism style */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neu-cream);
+  border-left: var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neu-yellow);
+  border: 3px solid var(--neu-black);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neu-cyan);
+}
+
+/* Selection */
+::selection {
+  background: var(--neu-yellow);
+  color: var(--neu-black);
+}
+
+/* Focus states */
+input:focus,
+button:focus,
+a:focus {
+  outline: 3px solid var(--neu-cyan);
+  outline-offset: 2px;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--neu-cream) 25%, var(--neu-off-white) 50%, var(--neu-cream) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE STYLES
+   ======================================== */
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  :root {
+    --shadow-sm: 2px 2px 0 var(--neu-black);
+    --shadow-md: 4px 4px 0 var(--neu-black);
+    --shadow-lg: 6px 6px 0 var(--neu-black);
+    --shadow-xl: 8px 8px 0 var(--neu-black);
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 60px 0 40px;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .form-container {
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .team-member-card {
+    padding: 16px;
+  }
+
+  .success-message {
+    padding: 32px 20px;
+  }
+
+  .neu-input {
+    padding: 12px 14px;
+    font-size: 16px;
+    /* Prevents zoom on iOS */
+  }
+
+  .neu-label {
+    font-size: 0.8rem;
+  }
+
+  .neu-button {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .category-badge {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+
+  /* Disable hover effects on mobile */
+  .neu-card:hover,
+  .neu-hover:hover,
+  .neu-button:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .neu-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  /* Hide decorative shapes on mobile */
+  .hero>div[style*="position: absolute"] {
+    display: none;
+  }
+
+  /* Custom scrollbar - thinner on mobile */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-width: 2px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .hero {
+    padding: 40px 0 30px;
+  }
+
+  .section {
+    padding: 32px 0;
+  }
+
+  .form-container {
+    padding: 16px;
+    border-width: 3px;
+  }
+
+  .team-member-card {
+    padding: 12px;
+  }
+
+  .neu-input {
+    padding: 10px 12px;
+  }
+
+  .back-button span:last-child {
+    display: none;
+  }
+}
+
+/* Register page specific mobile styles */
+@media (max-width: 900px) {
+  .register-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .event-sidebar {
+    position: relative !important;
+    top: 0 !important;
+  }
+}
+
+/* Touch-friendly tap targets */
+@media (hover: none) and (pointer: coarse) {
+  .neu-button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .neu-checkbox {
+    width: 28px;
+    height: 28px;
+  }
+
+  .back-button {
+    padding: 8px;
+    margin: -8px;
+  }
+}
